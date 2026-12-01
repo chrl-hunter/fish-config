@@ -38,36 +38,34 @@ fish_add_path --global ~/.local/bin ~/.cargo/bin ~/Applications/depot_tools
 function fish_prompt
     set -l last_status $status
 
-    # Rama Git.
-    if type -q git
-        set -l branch (
-            command git symbolic-ref --quiet --short HEAD 2>/dev/null
-        )
+    # Primera línea: directorio y rama Git, al estilo Pure de CachyOS.
+    set_color green
+    printf '%s' (prompt_pwd)
 
+    if command -q git
+        set -l branch (command git symbolic-ref --quiet --short HEAD 2>/dev/null)
         if test -n "$branch"
             set_color blue
-            printf '(%s)' $branch
+            printf ' (%s)' "$branch"
         end
     end
 
-    # Directorio actual.
-    set_color green
-    printf ' %s' (prompt_pwd)
-
-    # Símbolo del prompt.
-    set_color DAA520
-
+    # Segunda línea: símbolo independiente para dejar espacio al comando.
+    printf '\n'
     if fish_is_root_user
         set_color bred
-        printf ' %s ' (whoami)
-        printf ' # '
+        printf '# '
     else
-        printf ' ❯ '
+        if test $last_status -eq 0
+            set_color DAA520
+        else
+            set_color red
+        end
+        printf '❯ '
     end
 
     set_color normal
 end
-
 
 # =============================================================================
 # Alias de Git
