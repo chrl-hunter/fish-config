@@ -39,7 +39,7 @@ function fish_prompt
     set -l last_status $status
 
     # Primera línea: directorio y rama Git, al estilo Pure de CachyOS.
-    set_color green
+    set_color 88C0D0
     printf '%s' (prompt_pwd)
 
     if command -q git
