@@ -378,8 +378,6 @@ alias big="expac -H M '%m\t%n' | sort -h | nl"
 alias gitpkg="pacman -Q | grep -ic -- '-git'"
 alias update='sudo cachyos-rate-mirrors && sudo pacman -Syu'
 alias mirror='sudo cachyos-rate-mirrors'
-alias apt='man pacman'
-alias apt-get='man pacman'
 alias tb='nc termbin.com 9999'
 alias jctl='journalctl -p 3 -xb'
 alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
