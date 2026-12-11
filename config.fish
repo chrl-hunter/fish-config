@@ -406,4 +406,6 @@ if status is-interactive; and command -q atuin
     atuin init fish | source
 end
 
-thefuck --alias | source
+if command -q thefuck 
+	thefuck --alias | source
+end
