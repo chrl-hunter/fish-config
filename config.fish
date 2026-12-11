@@ -38,6 +38,17 @@ fish_add_path --global ~/.local/bin ~/.cargo/bin ~/Applications/depot_tools
 function fish_prompt
     set -l last_status $status
 
+    if set -q IN_NIX_SHELL; and test -n "$IN_NIX_SHELL"
+        set -l shell_label nix-shell
+        if set -q DEV_SHELL_NAME; and test -n "$DEV_SHELL_NAME"
+            set shell_label "$DEV_SHELL_NAME"
+        else if set -q name; and test -n "$name"
+            set shell_label "$name"
+        end
+        set_color FFB000
+        printf '[%s] ' "$shell_label"
+    end
+
     # Primera línea: directorio y rama Git, al estilo Pure de CachyOS.
     set_color 88C0D0
     printf '%s' (prompt_pwd)
@@ -45,7 +56,7 @@ function fish_prompt
     if command -q git
         set -l branch (command git symbolic-ref --quiet --short HEAD 2>/dev/null)
         if test -n "$branch"
-            set_color blue
+            set_color 33FF33
             printf ' (%s)' "$branch"
         end
     end
@@ -359,6 +370,10 @@ if command -q eza
     alias l.="eza -a | grep -e '^\.'"
 end
 
+alias grep='grep --color=auto'
+alias fgrep='grep -F --color=auto'
+alias egrep='grep -E --color=auto'
+
 alias .....='cd ../../../..; pwd'
 alias ......='cd ../../../../..; pwd'
 alias grubup='sudo grub-mkconfig -o /boot/grub/grub.cfg'
@@ -370,9 +385,6 @@ alias psmem='ps auxf | sort -nr -k 4'
 alias psmem10='ps auxf | sort -nr -k 4 | head -10'
 alias dir='dir --color=auto'
 alias vdir='vdir --color=auto'
-alias grep='grep --color=auto'
-alias fgrep='grep -F --color=auto'
-alias egrep='grep -E --color=auto'
 alias hw='hwinfo --short'
 alias big="expac -H M '%m\t%n' | sort -h | nl"
 alias gitpkg="pacman -Q | grep -ic -- '-git'"
@@ -388,3 +400,10 @@ function cleanup
         sudo pacman -Rns -- $orphans
     end
 end
+
+# Atuin: búsqueda y registro del historial en sesiones interactivas.
+if status is-interactive; and command -q atuin
+    atuin init fish | source
+end
+
+thefuck --alias | source
