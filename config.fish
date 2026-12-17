@@ -87,9 +87,8 @@ alias ga='git add'
 alias gaa='git add --all'
 alias gc='git commit'
 alias gl='git log --oneline'
-
-# alias gb='git checkout -b'
-# alias gd='git diff'
+alias gb='git checkout -b'
+alias gd='git diff'
 
 
 # =============================================================================
@@ -107,7 +106,6 @@ alias l='ls'
 alias la='ls -la'
 alias lah='ls -lah'
 alias ll='ls -l'
-alias norman='watch -n 2 norminette'
 alias forest='watch -n 5 tree -L 3 --dirsfirst -F'
 
 # =============================================================================
@@ -117,18 +115,17 @@ alias forest='watch -n 5 tree -L 3 --dirsfirst -F'
 alias nv='nvim'
 
 # =============================================================================
-# Alias de C
+# Alias de 42
 # =============================================================================
 
+alias norman='watch -n 2 norminette'
 alias ccw='cc -Wall -Wextra -Werror'
-
 
 # =============================================================================
 # Buscar en el historial
 #
 # Uso:
 #   hg git
-#   hg norminette
 # =============================================================================
 
 function hg
@@ -406,6 +403,12 @@ if status is-interactive; and command -q atuin
     atuin init fish | source
 end
 
+# Thefuck: correccion de errores de terminal automatica
 if command -q thefuck 
 	thefuck --alias | source
+end
+
+# Helix: similar a nvim
+if command -q helix
+	alias hx=helix | source
 end
